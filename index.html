@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite V1 - Gerador de Key</title>
+    <style>
+        body { background: #0f0f0f; color: white; font-family: sans-serif; text-align: center; padding: 50px; }
+        .box { background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid #ffc800; display: inline-block; }
+        button { background: #ffc800; border: none; padding: 15px 30px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        #keyDisplay { margin-top: 20px; font-size: 20px; color: #00ff78; font-weight: bold; }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="box">
+        <h1>ELITE AIMBOT V1</h1>
+        <p>Clique abaixo para gerar sua key de 24 horas</p>
+        <button onclick="gerar()">GERAR KEY AGORA</button>
+        <div id="keyDisplay"></div>
+    </div>
+
+    <script>
+        // SUBSTITUA PELOS SEUS DADOS DO FIREBASE ABAIXO
+        const firebaseConfig = {
+            apiKey: "AIzaSyD0PEyOmA9YD8MqQrtegjjvA4rakPrzhhM",
+            authDomain: "elitesystem-26e65.firebaseapp.com",
+            databaseURL: "https://elitesystem-26e65-default-rtdb.firebaseio.com",
+            projectId: "elitesystem-26e65",
+            storageBucket: "elitesystem-26e65.firebasestorage.app",
+            messagingSenderId: "225849176924",
+            appId: "1:225849176924:web:ad24e2f95f210d2fc60799"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        function gerar() {
+            const key = "ELITE-" + Math.random().toString(36).substr(2, 8).toUpperCase();
+            const expira = Math.floor(Date.now() / 1000) + (24 * 60 * 60);
+
+            db.ref('Keys/' + key).set({
+                expira: expira
+            }).then(() => {
+                document.getElementById('keyDisplay').innerHTML = "Sua Key: " + key + "<br><small>Copie e use no Roblox!</small>";
+                alert("Key salva no banco de dados!");
+            }).catch(err => alert("Erro ao salvar: " + err));
+        }
+    </script>
+</body>
+</html>
